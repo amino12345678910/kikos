@@ -125,3 +125,40 @@ html.lenis, html.lenis body {
 .lenis-scrolling iframe {
   pointer-events: none;
 }
+
+/* Rising Steam Keyframe Animation */
+@keyframes steamRise {
+  0% {
+    transform: translateY(0) scaleX(1);
+    opacity: 0;
+  }
+  15% {
+    opacity: 0.6;
+  }
+  50% {
+    transform: translateY(-8px) scaleX(1.35) skewX(-3deg);
+    opacity: 0.35;
+  }
+  100% {
+    transform: translateY(-16px) scaleX(0.7) skewX(3deg);
+    opacity: 0;
+  }
+}
+
+.steam-line {
+  transform-origin: bottom center;
+  opacity: 0;
+  will-change: transform, opacity;
+}
+
+/* Connect CSS hover to the logo link element */
+.group\/logo:hover .steam-line-1 {
+  animation: steamRise 1.8s infinite ease-in-out;
+}
+.group\/logo:hover .steam-line-2 {
+  animation: steamRise 1.8s infinite ease-in-out 0.4s;
+}
+.group\/logo:hover .steam-line-3 {
+  animation: steamRise 1.8s infinite ease-in-out 0.8s;
+}
+

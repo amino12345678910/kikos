@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Playfair_Display, Inter } from "next/font/google";
 import { SmoothScroll } from "@/lib/lenis";
 import { CustomCursor } from "@/components/motion/CustomCursor";
+import { Navbar } from "@/components/layout/Navbar";
 import "@/styles/globals.css";
 
 // Headline editorial font
@@ -47,6 +48,7 @@ export default function RootLayout({
         <SmoothScroll>
           <CustomCursor />
           <div className="relative flex min-h-screen flex-col">
+            <Navbar />
             {children}
           </div>
         </SmoothScroll>

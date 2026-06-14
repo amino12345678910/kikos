@@ -1,0 +1,127 @@
+@import "tailwindcss";
+
+:root {
+  /* Brand Palette (Hex values mapped as CSS variables) */
+  --color-forest: #0F3D2E;
+  --color-emerald: #1B6B4C;
+  --color-cream: #F4ECDD;
+  --color-sand: #E8D9BE;
+  --color-terracotta: #E2682B;
+  --color-wood: #6B4A2B;
+  --color-neon-lemon: #E9F25B;
+  --color-ink: #14110D;
+
+  /* Font Fallbacks (Overwritten by next/font in app/layout.tsx) */
+  --font-serif: 'Playfair Display', Georgia, serif;
+  --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
+
+  /* Motion Easings */
+  --ease-signature: cubic-bezier(0.16, 1, 0.3, 1);
+  --transition-signature: all 0.6s var(--ease-signature);
+
+  /* Glassmorphism Defaults */
+  --glass-bg: rgba(15, 61, 46, 0.7);
+  --glass-border: rgba(244, 236, 221, 0.1);
+  --glass-glow: 0 8px 32px 0 rgba(15, 61, 46, 0.3);
+}
+
+@theme {
+  /* Extend theme with brand design tokens */
+  --color-forest: var(--color-forest);
+  --color-emerald: var(--color-emerald);
+  --color-cream: var(--color-cream);
+  --color-sand: var(--color-sand);
+  --color-terracotta: var(--color-terracotta);
+  --color-wood: var(--color-wood);
+  --color-neon-lemon: var(--color-neon-lemon);
+  --color-ink: var(--color-ink);
+
+  --font-serif: var(--font-serif);
+  --font-sans: var(--font-sans);
+
+  /* Fluid typography scale using clamp() */
+  --text-xs: clamp(0.7rem, 0.64rem + 0.3vw, 0.85rem);
+  --text-sm: clamp(0.8rem, 0.73rem + 0.35vw, 0.95rem);
+  --text-base: clamp(0.95rem, 0.87rem + 0.4vw, 1.15rem);
+  --text-lg: clamp(1.15rem, 1.05rem + 0.5vw, 1.35rem);
+  --text-xl: clamp(1.35rem, 1.22rem + 0.65vw, 1.65rem);
+  --text-2xl: clamp(1.6rem, 1.44rem + 0.8vw, 2.0rem);
+  --text-3xl: clamp(2.0rem, 1.78rem + 1.1vw, 2.6rem);
+  --text-4xl: clamp(2.5rem, 2.2rem + 1.5vw, 3.4rem);
+  --text-5xl: clamp(3.2rem, 2.8rem + 2.0vw, 4.5rem);
+  --text-6xl: clamp(4.0rem, 3.4rem + 3.0vw, 6.0rem);
+  --text-7xl: clamp(5.0rem, 4.2rem + 4.0vw, 8.0rem);
+
+  /* Custom Spacing Scale using fluid values (clamp) */
+  --spacing-fluid-sm: clamp(0.5rem, 0.45rem + 0.25vw, 0.75rem);
+  --spacing-fluid-md: clamp(1rem, 0.9rem + 0.5vw, 1.5rem);
+  --spacing-fluid-lg: clamp(1.5rem, 1.35rem + 0.75vw, 2.25rem);
+  --spacing-fluid-xl: clamp(2.5rem, 2.25rem + 1.25vw, 3.75rem);
+  --spacing-fluid-2xl: clamp(4rem, 3.6rem + 2vw, 6rem);
+  --spacing-fluid-3xl: clamp(6rem, 5.4rem + 3vw, 9rem);
+
+  /* Motion Easings */
+  --ease-signature: var(--ease-signature);
+
+  /* Custom Neon Shadows */
+  --shadow-neon-lemon: 0 0 15px rgba(233, 242, 91, 0.4), 0 0 30px rgba(233, 242, 91, 0.2);
+  --shadow-neon-emerald: 0 0 15px rgba(27, 107, 76, 0.4), 0 0 30px rgba(27, 107, 76, 0.2);
+  --shadow-neon-orange: 0 0 15px rgba(226, 104, 43, 0.4), 0 0 30px rgba(226, 104, 43, 0.2);
+}
+
+/* Base custom styles */
+body {
+  background-color: var(--color-cream);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  overflow-x: hidden;
+}
+
+/* Custom blended cursor base */
+.custom-cursor {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background-color: var(--color-cream);
+  mix-blend-mode: difference;
+  pointer-events: none;
+  z-index: 9999;
+  transform: translate(-50%, -50%);
+  transition: width 0.3s var(--ease-signature), height 0.3s var(--ease-signature), background-color 0.3s var(--ease-signature);
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 10px;
+}
+::-webkit-scrollbar-track {
+  background: var(--color-cream);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--color-emerald);
+  border-radius: 5px;
+  border: 2px solid var(--color-cream);
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-forest);
+}
+
+/* Lenis resets */
+html.lenis, html.lenis body {
+  height: auto;
+}
+.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+.lenis-stopped {
+  overflow: hidden;
+}
+.lenis-scrolling iframe {
+  pointer-events: none;
+}
